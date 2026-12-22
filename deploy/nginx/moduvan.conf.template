@@ -59,6 +59,13 @@ server {
         return 403;
     }
 
+    location = /wp-config.php {
+        deny all;
+        access_log off;
+        log_not_found off;
+        return 403;
+    }
+
     location = /xmlrpc.php {
         deny all;
         access_log off;
