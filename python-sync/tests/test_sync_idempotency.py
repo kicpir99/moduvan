@@ -92,6 +92,23 @@ def test_pilot_creates_drafts_only(tmp_path: Path) -> None:
     assert all(p["status"] == "draft" for p in client.products_by_id.values())
 
 
+def test_pilot_skips_published_products_and_updates_drafts(tmp_path: Path) -> None:
+    xlsx = tmp_path / "two.xlsx"
+    _write_two_product_xlsx(xlsx)
+    client = _InMemoryWooClient()
+    published = client.create_product({"sku": "MV-SYNC-A", "status": "publish", "regular_price": "99.00"})
+    draft = client.create_product({"sku": "MV-SYNC-B", "status": "draft", "regular_price": "99.00"})
+
+    summary = run_sync(input_xlsx=xlsx, mode="pilot", woo_client=client)
+
+    assert (summary.created, summary.updated, summary.skipped) == (0, 1, 1)
+    assert [(a.action, a.status) for a in summary.actions] == [("skipped", "publish"), ("updated", "draft")]
+    assert client.update_calls == 1
+    assert client.products_by_id[published["id"]] == published
+    assert client.products_by_id[draft["id"]]["status"] == "draft"
+    assert client.products_by_id[draft["id"]]["regular_price"] == "340.00"
+
+
 def test_sync_twice_is_idempotent_by_sku(tmp_path: Path) -> None:
     xlsx = tmp_path / "two.xlsx"
     _write_two_product_xlsx(xlsx)

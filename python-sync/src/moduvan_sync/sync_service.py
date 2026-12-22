@@ -35,6 +35,7 @@ def run_sync(
     live_meta_by_sku: dict[str, dict[str, str]] = {}
     created = 0
     updated = 0
+    skipped = 0
 
     def _capture_live_meta(sku: str, record: dict[str, Any] | None) -> None:
         if not record:
@@ -72,9 +73,27 @@ def run_sync(
 
         target_status: Literal["draft", "publish"] = "draft" if mode == "pilot" else "publish"
         for item in enriched:
+            existing = woo_client.find_by_sku(item.source.sku)
+            if mode == "pilot" and existing is not None and existing.get("status") != "draft":
+                _capture_live_meta(item.source.sku, existing)
+                skipped += 1
+                actions.append(
+                    SyncAction(
+                        sku=item.source.sku,
+                        name=item.source.name,
+                        action="skipped",
+                        status=existing.get("status") or "unknown",
+                        woo_id=int(existing["id"]),
+                        price_pln=f"{item.source.price_pln:.2f}",
+                    )
+                )
+                continue
+
             category_id = woo_client.ensure_category(item.source.category)
             payload = item.to_woo_payload(status=target_status, category_id=category_id)
-            existing = woo_client.find_by_sku(item.source.sku)
+            if mode == "pilot" and existing is not None:
+                # Preserve status if the draft was published after the SKU lookup.
+                payload.pop("status")
             if existing is not None:
                 res = woo_client.update_product(int(existing["id"]), payload)
                 _capture_live_meta(item.source.sku, res)
@@ -84,7 +103,7 @@ def run_sync(
                         sku=item.source.sku,
                         name=item.source.name,
                         action="updated",
-                        status=target_status,
+                        status=res.get("status") or target_status,
                         woo_id=int(res["id"]),
                         price_pln=f"{item.source.price_pln:.2f}",
                     )
@@ -122,6 +141,7 @@ def run_sync(
         rejected_count=len(rejected_rows),
         created=created,
         updated=updated,
+        skipped=skipped,
         actions=actions,
         xml_path=xml_path_str,
         xml_errors=xml_errors,

@@ -394,7 +394,7 @@ final class Order_Received_Ux {
 				<div class="mv-order-voucher-box">
 					<span class="mv-order-voucher-box__eyebrow">Voucher gotowy do użycia</span>
 					<p class="mv-order-voucher-box__code mv-mono"><?php echo esc_html( $voucher_codes ); ?></p>
-					<p class="mv-order-voucher-box__copy">Ten kod został też wysłany na Twój adres e-mail. Wpisz go w formularzu zapisu na wybraną edycję warsztatów (pokrywa 1 miejsce).</p>
+					<p class="mv-order-voucher-box__copy">Zapisz ten kod i wpisz go w formularzu wybranej edycji warsztatów. Kod pokrywa koszt jednego miejsca.</p>
 					<a class="mv-btn mv-btn--primary mv-btn--sm" href="<?php echo esc_url( $workshops_url ); ?>">Zrealizuj voucher na stronie Warsztaty &rarr;</a>
 				</div>
 				<?php

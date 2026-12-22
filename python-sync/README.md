@@ -20,7 +20,7 @@ python-sync\.venv\Scripts\python.exe -m pip install -e "python-sync[dev]"
 ## Tryby działania CLI
 
 - `--dry-run` (domyślny): waliduje arkusz Pydantic v2, zapisuje raport odrzuconych wierszy CSV i raportuje plan zmian bez zapisu do WooCommerce. Z flagą `--check-remote` odczytuje dodatkowo istniejące SKU z WooCommerce REST API v3 (tryb read-only) i używa rzeczywistych linków oraz obrazów produktów w feedzie XML.
-- `--pilot`: tworzy lub aktualizuje produkty wyłącznie jako szkice (`status="draft"`).
+- `--pilot` tworzy szkice i aktualizuje istniejące szkice. Produkty o pozostałych statusach raportuje jako `skipped`.
 - `--sync`: pełna, idempotentna synchronizacja po `SKU` (`status="publish"`) bez duplikatów.
 
 ### Uwierzytelnianie WooCommerce REST API v3
@@ -45,6 +45,8 @@ python-sync\.venv\Scripts\moduvan-sync.exe --input python-sync\data\sample_catal
 # 3. Pełna synchronizacja po SKU
 python-sync\.venv\Scripts\moduvan-sync.exe --input python-sync\data\sample_catalog.xlsx --sync
 ```
+
+Zapisany w repozytorium [przykładowy feed XML](output/google_merchant_feed.xml) ma adresy `localhost` i służy do sprawdzania struktury. Feed do publikacji wygeneruj z `--check-remote` i publicznym adresem sklepu w `--base-url`.
 
 ## Testy jednostkowe
 

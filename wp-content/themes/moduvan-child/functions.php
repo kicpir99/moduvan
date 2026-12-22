@@ -136,6 +136,8 @@ add_action( 'init', function (): void {
 		remove_action( 'kadence_site_branding', 'Kadence\site_branding' );
 	}
 	add_action( 'kadence_site_branding', 'moduvan_render_site_branding', 10 );
+	remove_action( 'kadence_mobile_site_branding', 'Kadence\mobile_site_branding' );
+	add_action( 'kadence_mobile_site_branding', 'moduvan_render_site_branding', 10 );
 
 	if ( has_action( 'kadence_footer', 'Kadence\footer_markup' ) ) {
 		remove_action( 'kadence_footer', 'Kadence\footer_markup' );
@@ -151,9 +153,9 @@ function moduvan_is_app_page(): bool {
 }
 
 add_action( 'wp', function (): void {
-	if ( is_front_page() || is_singular( 'realizacja' ) || is_page( [ 'kontakt', 'konfigurator', 'warsztaty', 'rezerwacja', 'realizacje', 'wycena-b2b' ] ) ) {
+	if ( moduvan_is_app_page() ) {
 		remove_action( 'kadence_entry_header', 'Kadence\kadence_entry_header', 10 );
-		remove_action( 'kadence_entry_hero', 'Kadence\kadence_entry_header', 10 );
+		remove_action( 'kadence_hero_header', 'Kadence\hero_title', 10 );
 	}
 }, 20 );
 

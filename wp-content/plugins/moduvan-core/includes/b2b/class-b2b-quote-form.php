@@ -469,10 +469,12 @@ final class B2B_Quote_Form {
 								<span>Wyrażam zgodę na przetworzenie zapytania ofertowego B2B i kontakt zwrotny (RODO). *</span>
 							</label>
 							<span class="mv-field-error" data-mv-field-error="rodo_consent" role="alert"<?php echo empty( $field_errors['rodo_consent'] ) ? ' hidden' : ''; ?>><?php echo esc_html( (string) ( $field_errors['rodo_consent'] ?? '' ) ); ?></span>
-							<label class="mv-checkbox">
-								<input type="checkbox" name="newsletter_optin" value="1"<?php echo ! empty( $submitted_values['newsletter_optin'] ) ? ' checked' : ''; ?>>
-								<span>Zapisz mnie do newslettera ModuVan (nowe moduły, terminy warsztatów i oferta dla flot).</span>
-							</label>
+							<?php if ( ! \ModuVanCore\Demo_Guards::is_public_demo() ) : ?>
+								<label class="mv-checkbox">
+									<input type="checkbox" name="newsletter_optin" value="1"<?php echo ! empty( $submitted_values['newsletter_optin'] ) ? ' checked' : ''; ?>>
+									<span>Zapisz mnie do newslettera ModuVan (nowe moduły, terminy warsztatów i oferta dla flot).</span>
+								</label>
+							<?php endif; ?>
 						</div>
 
 						<div class="mv-b2b-mobile-summary" data-mv-b2b-mobile-summary>
@@ -809,21 +811,14 @@ final class B2B_Quote_Form {
 		}
 
 		$brevo_result = null;
-		if ( $newsletter ) {
-			if ( $this->allow_client_email_dispatch() ) {
-				$brevo_result = $this->brevo->subscribe(
-					$email,
-					[
-						'COMPANY'    => $company,
-						'FLEET_SIZE' => $fleet_size,
-					]
-				);
-			} else {
-				$brevo_result = [
-					'ok'   => true,
-					'mode' => 'demo_suppressed',
-				];
-			}
+		if ( $newsletter && ! \ModuVanCore\Demo_Guards::is_public_demo() ) {
+			$brevo_result = $this->brevo->subscribe(
+				$email,
+				[
+					'COMPANY'    => $company,
+					'FLEET_SIZE' => $fleet_size,
+				]
+			);
 		}
 
 		$this->send_quote_emails(
@@ -858,21 +853,8 @@ final class B2B_Quote_Form {
 		];
 	}
 
-	private function is_public_demo_env(): bool {
-		$is_demo = ( defined( 'MODUVAN_DEMO_MODE' ) && MODUVAN_DEMO_MODE ) || getenv( 'MODUVAN_DEMO_MODE' ) === '1';
-		if ( ! $is_demo ) {
-			return false;
-		}
-		$env = function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'local';
-		return ! in_array( $env, [ 'local', 'development' ], true );
-	}
-
 	private function allow_custom_upload(): bool {
-		return ! $this->is_public_demo_env() || getenv( 'MODUVAN_ALLOW_PUBLIC_UPLOAD' ) === '1';
-	}
-
-	private function allow_client_email_dispatch(): bool {
-		return ! $this->is_public_demo_env() || getenv( 'MODUVAN_ALLOW_PUBLIC_CLIENT_EMAIL' ) === '1';
+		return ! \ModuVanCore\Demo_Guards::is_public_demo() || getenv( 'MODUVAN_ALLOW_PUBLIC_UPLOAD' ) === '1';
 	}
 
 	/**
@@ -942,7 +924,7 @@ final class B2B_Quote_Form {
 
 		wp_mail( $admin_email, "ModuVan B2B: zapytanie #{$post_id} ({$ctx['company']})", $admin_body );
 
-		if ( $this->allow_client_email_dispatch() ) {
+		if ( \ModuVanCore\Demo_Guards::allows_client_email() ) {
 			$client_bp_label = 'upload' === $ctx['blueprint_mode']
 				? 'plik własny (' . $ctx['blueprint_ref'] . ')'
 				: ( 'specyfikacja-konfiguratora-3d.pdf' === $ctx['blueprint_ref']

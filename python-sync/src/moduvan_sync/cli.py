@@ -22,7 +22,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     mode_group = parser.add_mutually_exclusive_group()
     mode_group.add_argument("--dry-run", action="store_true", help="Validate and report plan without writing.")
-    mode_group.add_argument("--pilot", action="store_true", help="Create/update WooCommerce products as drafts.")
+    mode_group.add_argument("--pilot", action="store_true", help="Create drafts, update existing drafts, and skip other products.")
     mode_group.add_argument("--sync", action="store_true", help="Full idempotent sync by SKU (published).")
     parser.add_argument("--check-remote", action="store_true", help="With --dry-run, query WooCommerce REST API for existing SKUs (read-only).")
 

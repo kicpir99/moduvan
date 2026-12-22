@@ -243,7 +243,7 @@ final class Bookings_Manager {
 			$email,
 			$post_id
 		);
-		wp_mail( $email, $subject, $body );
+		$client_sent = \ModuVanCore\Demo_Guards::allows_client_email() && wp_mail( $email, $subject, $body );
 		wp_mail( $admin_email, 'ModuVan Pracownia: ' . $subject, $body );
 
 		return new WP_REST_Response(
@@ -253,7 +253,8 @@ final class Bookings_Manager {
 				'slot_key'   => $check['slot_key'],
 				'date'       => $check['date'],
 				'time'       => $check['time'],
-				'message'    => sprintf( 'Termin %s o godz. %s został zarezerwowany (#%d). Potwierdzenie wysłano na %s.', $check['date'], $check['time'], $post_id, $email ),
+				'message'    => sprintf( 'Termin %s o godz. %s został zarezerwowany (#%d).', $check['date'], $check['time'], $post_id )
+					. ( $client_sent ? sprintf( ' Potwierdzenie wysłano na %s.', $email ) : '' ),
 			],
 			200
 		);
@@ -420,16 +421,15 @@ final class Bookings_Manager {
 			$payment_note,
 			$post_id
 		);
-		wp_mail( $email, $subject, $body );
+		$client_sent = \ModuVanCore\Demo_Guards::allows_client_email() && wp_mail( $email, $subject, $body );
 		wp_mail( $admin_email, 'ModuVan Warsztaty: ' . $subject, $body );
 
 		$client_msg = ( (float) $eval['price_to_pay'] <= 0.0 )
-			? sprintf( 'Miejsce na warsztatach (#%d) zostało zarezerwowane z użyciem vouchera (kwota końcowa: 0,00 zł). Potwierdzenie wysłano na %s.', $post_id, $email )
+			? sprintf( 'Miejsce na warsztatach (#%d) zostało zarezerwowane z użyciem vouchera (kwota końcowa: 0,00 zł).', $post_id )
 			: sprintf(
-				'Miejsce na warsztatach (#%d) zostało zarezerwowane. Kwota do rozliczenia: %s zł — potwierdzenie z harmonogramem wysłano na %s.',
+				'Miejsce na warsztatach (#%d) zostało zarezerwowane. Kwota do rozliczenia: %s zł.',
 				$post_id,
-				number_format( (float) $eval['price_to_pay'], 2, ',', ' ' ),
-				$email
+				number_format( (float) $eval['price_to_pay'], 2, ',', ' ' )
 			);
 
 		return new WP_REST_Response(
@@ -441,7 +441,7 @@ final class Bookings_Manager {
 				'seats_left_after' => $eval['seats_left_after'],
 				'voucher_applied'  => $eval['voucher_applied'],
 				'price_to_pay'     => $eval['price_to_pay'],
-				'message'          => $client_msg,
+				'message'          => $client_msg . ( $client_sent ? sprintf( ' Potwierdzenie wysłano na %s.', $email ) : '' ),
 			],
 			200
 		);
@@ -786,14 +786,14 @@ final class Bookings_Manager {
 
 							<label class="mv-checkbox">
 								<input type="checkbox" name="rodo_consent" value="1" required>
-								<span>Wyrażam zgodę na przetworzenie zgłoszenia na warsztaty i wysłanie potwierdzenia e-mail (RODO). *</span>
+								<span>Wyrażam zgodę na obsługę zgłoszenia na warsztaty. *</span>
 							</label>
 
 							<div class="mv-alert mv-alert--error" data-mv-msg-error role="alert" hidden></div>
 							<div class="mv-alert mv-alert--success" data-mv-msg-success role="status" hidden></div>
 
 							<p class="mv-ws-form-note">
-								Zapis rezerwuje miejsce w wybranej edycji i wysyła potwierdzenie z harmonogramem dnia. Voucher pokrywa jedno miejsce (690 zł).
+								Voucher pokrywa jedno miejsce (690 zł).
 							</p>
 
 							<button type="submit" class="mv-btn mv-btn--primary" data-mv-ws-submit>Zarezerwuj miejsce</button>
@@ -1104,7 +1104,7 @@ final class Bookings_Manager {
 
 				<label class="mv-checkbox">
 					<input type="checkbox" name="rodo_consent" value="1" required>
-					<span>Wyrażam zgodę na obsługę rezerwacji pomiaru i wysyłkę potwierdzenia e-mail (RODO). *</span>
+					<span>Wyrażam zgodę na obsługę rezerwacji pomiaru. *</span>
 				</label>
 
 				<div class="mv-alert mv-alert--error" data-mv-msg-error role="alert" hidden></div>

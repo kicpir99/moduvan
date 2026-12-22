@@ -188,7 +188,7 @@ class Contact_Shortcode {
 			];
 		}
 
-		if ( $this->allow_client_email_dispatch() ) {
+		if ( \ModuVanCore\Demo_Guards::allows_client_email() ) {
 			$client_body = implode(
 				"\n",
 				[
@@ -453,17 +453,6 @@ class Contact_Shortcode {
 	}
 
 	private function is_demo_mode(): bool {
-		return ( defined( 'MODUVAN_DEMO_MODE' ) && MODUVAN_DEMO_MODE ) || getenv( 'MODUVAN_DEMO_MODE' ) === '1';
-	}
-
-	private function allow_client_email_dispatch(): bool {
-		if ( ! $this->is_demo_mode() ) {
-			return true;
-		}
-		$env = function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'local';
-		if ( in_array( $env, [ 'local', 'development' ], true ) ) {
-			return true;
-		}
-		return getenv( 'MODUVAN_ALLOW_PUBLIC_CLIENT_EMAIL' ) === '1';
+		return \ModuVanCore\Demo_Guards::is_demo_mode();
 	}
 }

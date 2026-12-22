@@ -140,7 +140,7 @@ class SyncAction(BaseModel):
 
     sku: str
     name: str
-    action: Literal["would_create", "would_update", "created", "updated"]
+    action: Literal["would_create", "would_update", "created", "updated", "skipped"]
     status: str
     woo_id: int | None = None
     price_pln: str
@@ -154,6 +154,7 @@ class SyncSummary(BaseModel):
     rejected_count: int
     created: int
     updated: int
+    skipped: int = 0
     actions: list[SyncAction]
     xml_path: str | None = None
     xml_errors: list[str] = Field(default_factory=list)
