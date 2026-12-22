@@ -1,0 +1,15 @@
+.env
+*.log
+wp-content/debug.log
+wp-content/uploads/
+.DS_Store
+Thumbs.db
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.venv/
+node_modules/
+*.sql
+*.sql.gz
+*.bak
+*.tar.gz

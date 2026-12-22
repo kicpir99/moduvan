@@ -1,0 +1,119 @@
+# ModuVan — szablon vhosta Nginx z FastCGI Cache i wyłączeniami dla WooCommerce
+# Docelowa ścieżka na Ubuntu VPS: /etc/nginx/sites-available/moduvan.conf
+#
+# Przed włączeniem podmień MODUVAN_DOMAIN na docelową domenę i utwórz symlink:
+#   sudo ln -s /etc/nginx/sites-available/moduvan.conf /etc/nginx/sites-enabled/moduvan.conf
+# Następnie uruchom Certbot (certbot --nginx -d MODUVAN_DOMAIN), który dopisze sekcję SSL 443.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name MODUVAN_DOMAIN;
+
+    root /var/www/moduvan/current;
+    index index.php;
+
+    client_max_body_size 10M;
+
+    access_log /var/log/nginx/moduvan-access.log;
+    error_log  /var/log/nginx/moduvan-error.log warn;
+
+    # Nagłówki bezpieczeństwa
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # Diagnostyka trafień cache (HIT / MISS / BYPASS)
+    add_header X-FastCGI-Cache $upstream_cache_status always;
+
+    # ------------------------------------------------------------------
+    # Reguła wyłączenia z FastCGI Cache (KRYTYCZNE dla WooCommerce!)
+    # ------------------------------------------------------------------
+    set $skip_cache 0;
+
+    # Żądania POST nigdy nie trafiają do cache
+    if ($request_method = POST) {
+        set $skip_cache 1;
+    }
+
+    # Dowolny query string (?wc-api=wc_stripe, ?add-to-cart=, ?wc-ajax=, ?remove_item= itp.)
+    if ($query_string != "") {
+        set $skip_cache 1;
+    }
+
+    # Dynamiczne ścieżki WordPress, WooCommerce, formularzy i REST API
+    if ($request_uri ~* "/(wp-admin|wp-login\.php|wp-json|xmlrpc\.php|koszyk|zamowienie|moje-konto|wycena-b2b|rezerwacja|warsztaty|cart|checkout|my-account)") {
+        set $skip_cache 1;
+    }
+
+    # Sesje zalogowanych użytkowników i aktywne koszyki WooCommerce
+    if ($http_cookie ~* "comment_author|wordpress_[a-f0-9]+|wp-postpass|wordpress_no_cache|wordpress_logged_in|woocommerce_items_in_cart|woocommerce_cart_hash|wp_woocommerce_session_") {
+        set $skip_cache 1;
+    }
+
+    # ------------------------------------------------------------------
+    # Twarda ochrona plików (zastępuje reguły .htaccess z Apache)
+    # ------------------------------------------------------------------
+    location ^~ /wp-content/uploads/moduvan-private-b2b/ {
+        deny all;
+        return 403;
+    }
+
+    location = /xmlrpc.php {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    location ~* /(?:uploads|files)/.*\.php$ {
+        deny all;
+    }
+
+    location ~ /\. {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    location = /favicon.ico {
+        log_not_found off;
+        access_log off;
+    }
+
+    location = /robots.txt {
+        allow all;
+        log_not_found off;
+        access_log off;
+    }
+
+    # Gzip dla zasobów tekstowych
+    gzip on;
+    gzip_comp_level 5;
+    gzip_min_length 256;
+    gzip_vary on;
+    gzip_types text/plain text/css application/json application/javascript application/xml image/svg+xml;
+
+    # Cache plików statycznych w przeglądarce
+    location ~* \.(?:css|js|webp|jpg|jpeg|png|gif|svg|ico|woff2?)$ {
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000";
+        access_log off;
+        log_not_found off;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.3-fpm-moduvan.sock;
+
+        fastcgi_cache MODUVAN;
+        fastcgi_cache_bypass $skip_cache;
+        fastcgi_no_cache $skip_cache;
+        fastcgi_cache_valid 200 10m;
+        fastcgi_cache_valid 404 1m;
+        fastcgi_read_timeout 60s;
+    }
+}

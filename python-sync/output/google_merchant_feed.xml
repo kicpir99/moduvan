@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ModuVan GMC XML feed: zwalidowany strukturalnie pod specyfikację Google Merchant Center -->
+<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
+  <channel>
+    <title>ModuVan — Katalog Produktów</title>
+    <link>http://localhost:8080/sklep/</link>
+    <description>Feed produktowy wyeksportowany z moduvan-catalog-sync (zwalidowany strukturalnie pod specyfikację Google Merchant Center).</description>
+    <item>
+      <g:id>MV-SYNC-TABLE-01</g:id>
+      <g:title>Stolik składany na szynę ModuVan</g:title>
+      <g:description>Blat roboczy ze sklejki brzozowej z blokadą w dwóch położeniach i zawiasem ze stali nierdzewnej.</g:description>
+      <g:link>http://localhost:8080/product/stolik-skladany-na-szyne-moduvan/</g:link>
+      <g:image_link>http://localhost:8080/wp-content/uploads/2026/12/prod-stolik-skladany.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>890.00 PLN</g:price>
+      <g:brand>ModuVan</g:brand>
+      <g:condition>new</g:condition>
+      <g:mpn>MV-SYNC-TABLE-01</g:mpn>
+      <g:shipping_weight>6.5 kg</g:shipping_weight>
+    </item>
+    <item>
+      <g:id>MV-SYNC-RAIL-02</g:id>
+      <g:title>Szyna montażowa aluminiowa Airline 2000 mm</g:title>
+      <g:description>Szyna montażowa aluminiowa Airline 2000 mm. Materiał: Aluminium anodowane. Wymiary: 2000x42x12 mm, masa własna: 2.4 kg. Element systemu zabudów modułowych ModuVan.</g:description>
+      <g:link>http://localhost:8080/product/szyna-montazowa-aluminiowa-airline-2000-mm/</g:link>
+      <g:image_link>http://localhost:8080/wp-content/uploads/2026/12/prod-szyna-airline.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>185.00 PLN</g:price>
+      <g:brand>ModuVan</g:brand>
+      <g:condition>new</g:condition>
+      <g:mpn>MV-SYNC-RAIL-02</g:mpn>
+      <g:shipping_weight>2.4 kg</g:shipping_weight>
+    </item>
+    <item>
+      <g:id>MV-SYNC-WATER-03</g:id>
+      <g:title>Kanister wody czystej 20L z kranikiem i pasem</g:title>
+      <g:description>Kanister wody czystej 20L z kranikiem i pasem. Materiał: Polietylen HDPE spożywczy. Wymiary: 380x240x320 mm, masa własna: 1.8 kg. Element systemu zabudów modułowych ModuVan.</g:description>
+      <g:link>http://localhost:8080/product/kanister-wody-czystej-20l-z-kranikiem-i-pasem/</g:link>
+      <g:image_link>http://localhost:8080/wp-content/uploads/2026/12/prod-kanister-20l.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>165.00 PLN</g:price>
+      <g:brand>ModuVan</g:brand>
+      <g:condition>new</g:condition>
+      <g:mpn>MV-SYNC-WATER-03</g:mpn>
+      <g:shipping_weight>1.8 kg</g:shipping_weight>
+    </item>
+    <item>
+      <g:id>MV-SYNC-LED-04</g:id>
+      <g:title>Listwa LED 12V ciepła biel 600 mm z wyłącznikiem</g:title>
+      <g:description>Listwa LED 12V o barwie 3000K z wbudowanym wyłącznikiem dotykowym i przewodem 1,5 m.</g:description>
+      <g:link>http://localhost:8080/product/listwa-led-12v-ciepla-biel-600-mm-z-wylacznikiem/</g:link>
+      <g:image_link>http://localhost:8080/wp-content/uploads/2026/12/prod-listwa-led.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>129.00 PLN</g:price>
+      <g:brand>ModuVan</g:brand>
+      <g:condition>new</g:condition>
+      <g:mpn>MV-SYNC-LED-04</g:mpn>
+      <g:shipping_weight>0.4 kg</g:shipping_weight>
+    </item>
+  </channel>
+</rss>

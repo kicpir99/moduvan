@@ -1,0 +1,17 @@
+# ModuVan — konfiguracja MariaDB dla lekkiego Ubuntu VPS (1 GB RAM)
+# Docelowa ścieżka na serwerze: /etc/mysql/mariadb.conf.d/99-moduvan-low-ram.cnf
+#
+# UWAGA: Parametry startowe — po wdrożeniu zweryfikuj zużycie pamięci (free -m)
+# i logi zapytań pod obciążeniem.
+
+[mysqld]
+performance_schema = OFF
+
+innodb_buffer_pool_size = 32M
+innodb_log_file_size = 16M
+innodb_flush_method = O_DIRECT
+
+max_connections = 30
+table_open_cache = 200
+tmp_table_size = 16M
+max_heap_table_size = 16M
