@@ -1135,6 +1135,10 @@ a.mv-btn--ghost-light:hover,
   min-height: 1.65rem;
 }
 
+.mv-b2b-calc-rows > div[hidden] {
+  display: none !important;
+}
+
 .mv-b2b-calc-rows dt {
   margin: 0;
   font-size: 0.86rem;
@@ -2302,6 +2306,10 @@ a.mv-btn--ghost-light:hover,
   max-height: 22rem;
 }
 
+.mv-field[hidden] {
+  display: none !important;
+}
+
 .mv-field input:not([type="checkbox"]):not([type="radio"]):focus,
 .mv-field select:focus,
 .mv-field textarea:focus {
@@ -2883,6 +2891,10 @@ a.mv-btn--ghost-light:hover,
   justify-content: space-between;
   gap: 0.75rem;
   font-size: 0.92rem;
+}
+
+.mv-ws-summary__rows > div[hidden] {
+  display: none !important;
 }
 
 .mv-ws-summary__rows dt {
