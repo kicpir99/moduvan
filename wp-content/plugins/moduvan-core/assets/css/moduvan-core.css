@@ -3919,22 +3919,26 @@ dialog.mv-lightbox::backdrop {
     order: 1;
   }
 
-  .mv-map-error,
-  .mv-empty-state {
-    order: 2;
-  }
-
-  .mv-project-grid {
-    order: 3;
-  }
-
   .mv-map-panel {
-    order: 4;
+    order: 2;
     display: none;
   }
 
   .mv-map-panel.is-mobile-open {
     display: flex;
+  }
+
+  .mv-map-panel .mv-leaflet-box {
+    height: 320px;
+  }
+
+  .mv-map-error,
+  .mv-empty-state {
+    order: 3;
+  }
+
+  .mv-project-grid {
+    order: 4;
   }
 
   .mv-project-specs {
