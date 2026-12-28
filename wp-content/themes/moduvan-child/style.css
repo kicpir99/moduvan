@@ -293,6 +293,60 @@ a:hover {
   color: #141917;
 }
 
+/* Mobile header cart shortcut next to hamburger toggle */
+.site-header-item-navgation-popup-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mv-mobile-header-cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: #F2EFE9;
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.mv-mobile-header-cart:hover,
+.mv-mobile-header-cart:focus-visible {
+  color: var(--mv-copper-light);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mv-mobile-header-cart .mv-cart-count:not(.has-items) {
+  display: none;
+}
+
+.mv-mobile-header-cart .mv-cart-count.has-items {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--mv-copper-light);
+  color: #141917;
+  box-shadow: 0 0 0 2px #141917;
+  border-radius: 999px;
+  animation: mvCartBadgePop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mvCartBadgePop {
+  0% { transform: scale(0.6); opacity: 0.4; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
 /* ==========================================================================
    Clean Framing on Custom ModuVan App Pages (no boxed Kadence wrapper)
    ========================================================================== */
@@ -2856,6 +2910,9 @@ ul.products.is-mv-swapped {
   .woocommerce-checkout ul#shipping_method input.shipping_method[type="radio"],
   .woocommerce-checkout #payment ul.payment_methods li.wc_payment_method,
   .woocommerce-checkout #payment ul.payment_methods li.wc_payment_method > input.input-radio,
+  .mv-checkout-steps .mv-checkout-step,
+  .mv-mobile-header-cart,
+  .mv-mobile-header-cart .mv-cart-count.has-items,
   .mv-order-pending-poll__spinner {
     transition: none !important;
     animation: none !important;

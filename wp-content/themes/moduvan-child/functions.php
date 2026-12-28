@@ -131,6 +131,27 @@ add_filter( 'woocommerce_add_to_cart_fragments', function ( array $fragments ): 
 	return $fragments;
 } );
 
+/**
+ * Render compact cart shortcut icon with live counter next to the mobile hamburger toggle.
+ */
+function moduvan_render_mobile_header_cart(): void {
+	if ( ! function_exists( 'wc_get_cart_url' ) ) {
+		return;
+	}
+
+	$cart_url = wc_get_cart_url();
+	?>
+	<a class="mv-mobile-header-cart" href="<?php echo esc_url( $cart_url ); ?>" aria-label="Przejdź do koszyka">
+		<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<circle cx="9" cy="20" r="1.5"/>
+			<circle cx="18" cy="20" r="1.5"/>
+			<path d="M2.5 3.5h3l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.4a1.5 1.5 0 0 0 1.4-1.1L22 7.5H6.2"/>
+		</svg>
+		<?php echo moduvan_cart_count_badge_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+	</a>
+	<?php
+}
+
 add_action( 'init', function (): void {
 	if ( has_action( 'kadence_site_branding', 'Kadence\site_branding' ) ) {
 		remove_action( 'kadence_site_branding', 'Kadence\site_branding' );
@@ -138,6 +159,7 @@ add_action( 'init', function (): void {
 	add_action( 'kadence_site_branding', 'moduvan_render_site_branding', 10 );
 	remove_action( 'kadence_mobile_site_branding', 'Kadence\mobile_site_branding' );
 	add_action( 'kadence_mobile_site_branding', 'moduvan_render_site_branding', 10 );
+	add_action( 'kadence_navigation_popup_toggle', 'moduvan_render_mobile_header_cart', 5 );
 
 	if ( has_action( 'kadence_footer', 'Kadence\footer_markup' ) ) {
 		remove_action( 'kadence_footer', 'Kadence\footer_markup' );
