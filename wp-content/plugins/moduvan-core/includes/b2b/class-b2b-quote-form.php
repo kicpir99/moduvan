@@ -418,26 +418,26 @@ final class B2B_Quote_Form {
 
 						<fieldset class="mv-fieldgroup">
 							<legend class="mv-fieldgroup__legend">Rzut zabudowy / specyfikacja</legend>
-							<div class="mv-choices">
-								<label class="mv-choice<?php echo 'demo' === $selected_bp_mode ? ' is-selected' : ''; ?>">
-									<input type="radio" name="blueprint_mode" value="demo"<?php echo 'demo' === $selected_bp_mode ? ' checked' : ''; ?>>
-									<span class="mv-choice__body">
-										<?php if ( $prefill_eval ) : ?>
-											<span class="mv-choice__title">Dołącz specyfikację z mojego układu 3D (PDF)</span>
-											<span class="mv-choice__meta">
-												Dołącza automatycznie wygenerowaną specyfikację PDF dla wybranego zestawu z konfiguratora 3D — bez wgrywania plików z dysku.
-												<a class="mv-b2b-sample-link" href="<?php echo esc_url( $blueprint_pdf_url ); ?>" target="_blank" rel="noopener noreferrer">Podgląd specyfikacji PDF</a>
-											</span>
-										<?php else : ?>
-											<span class="mv-choice__title">Bez załącznika — wycena na podstawie opisu i klasy vana</span>
-											<span class="mv-choice__meta">
-												Wyślij zapytanie bez pliku z dysku — podczas konsultacji omówimy wymiary lub oprzemy się na standardowym rzucie.
-												<a class="mv-b2b-sample-link" href="<?php echo esc_url( $sample_pdf_url ); ?>" target="_blank" rel="noopener noreferrer">Podgląd przykładowego rzutu (PDF)</a>
-											</span>
-										<?php endif; ?>
-									</span>
-								</label>
-								<?php if ( $allow_upload ) : ?>
+							<?php if ( $allow_upload ) : ?>
+								<div class="mv-choices">
+									<label class="mv-choice<?php echo 'demo' === $selected_bp_mode ? ' is-selected' : ''; ?>">
+										<input type="radio" name="blueprint_mode" value="demo"<?php echo 'demo' === $selected_bp_mode ? ' checked' : ''; ?>>
+										<span class="mv-choice__body">
+											<?php if ( $prefill_eval ) : ?>
+												<span class="mv-choice__title">Dołącz specyfikację z mojego układu 3D (PDF)</span>
+												<span class="mv-choice__meta">
+													Dołącza automatycznie wygenerowaną specyfikację PDF dla wybranego zestawu z konfiguratora 3D — bez wgrywania plików z dysku.
+													<a class="mv-b2b-sample-link" href="<?php echo esc_url( $blueprint_pdf_url ); ?>" target="_blank" rel="noopener noreferrer">Podgląd specyfikacji PDF</a>
+												</span>
+											<?php else : ?>
+												<span class="mv-choice__title">Bez załącznika — wycena na podstawie opisu i klasy vana</span>
+												<span class="mv-choice__meta">
+													Wyślij zapytanie bez pliku z dysku — podczas konsultacji omówimy wymiary lub oprzemy się na standardowym rzucie.
+													<a class="mv-b2b-sample-link" href="<?php echo esc_url( $sample_pdf_url ); ?>" target="_blank" rel="noopener noreferrer">Podgląd przykładowego rzutu (PDF)</a>
+												</span>
+											<?php endif; ?>
+										</span>
+									</label>
 									<label class="mv-choice<?php echo 'upload' === $selected_bp_mode ? ' is-selected' : ''; ?>">
 										<input type="radio" name="blueprint_mode" value="upload"<?php echo 'upload' === $selected_bp_mode ? ' checked' : ''; ?>>
 										<span class="mv-choice__body">
@@ -445,15 +445,30 @@ final class B2B_Quote_Form {
 											<span class="mv-choice__meta">Plik trafia do prywatnego katalogu pracowni bez dostępu publicznego (PDF, PNG lub JPG do 2 MB).</span>
 										</span>
 									</label>
-								<?php else : ?>
-									<p class="mv-b2b-inline-hint">Przesyłanie plików z dysku jest obecnie wyłączone — prześlij konfigurację 3D lub opis floty w uwagach.</p>
-								<?php endif; ?>
-							</div>
-							<?php if ( $allow_upload ) : ?>
+								</div>
 								<div class="mv-field<?php echo ! empty( $field_errors['blueprint_file'] ) ? ' has-error' : ''; ?>" data-mv-upload-row<?php echo 'upload' === $selected_bp_mode ? '' : ' hidden'; ?>>
 									<label for="b2b_blueprint_file">Wybierz plik rzutu (PDF / PNG / JPG, do 2 MB) *</label>
 									<input id="b2b_blueprint_file" name="blueprint_file" type="file" accept=".pdf,.png,.jpg,.jpeg">
 									<span class="mv-field-error" data-mv-field-error="blueprint_file" role="alert"<?php echo empty( $field_errors['blueprint_file'] ) ? ' hidden' : ''; ?>><?php echo esc_html( (string) ( $field_errors['blueprint_file'] ?? '' ) ); ?></span>
+								</div>
+							<?php else : ?>
+								<input type="hidden" name="blueprint_mode" value="demo">
+								<div class="mv-choice is-selected">
+									<span class="mv-choice__body">
+										<?php if ( $prefill_eval ) : ?>
+											<span class="mv-choice__title">Specyfikacja z mojego układu 3D (PDF)</span>
+											<span class="mv-choice__meta">
+												Do zapytania zostanie dołączona automatycznie wygenerowana specyfikacja PDF dla wybranego zestawu z konfiguratora 3D.
+												<a class="mv-b2b-sample-link" href="<?php echo esc_url( $blueprint_pdf_url ); ?>" target="_blank" rel="noopener noreferrer">Podgląd specyfikacji PDF</a>
+											</span>
+										<?php else : ?>
+											<span class="mv-choice__title">Wycena na podstawie opisu i klasy vana</span>
+											<span class="mv-choice__meta">
+												Podczas konsultacji omówimy wymiary lub oprzemy się na standardowym rzucie.
+												<a class="mv-b2b-sample-link" href="<?php echo esc_url( $sample_pdf_url ); ?>" target="_blank" rel="noopener noreferrer">Podgląd przykładowego rzutu (PDF)</a>
+											</span>
+										<?php endif; ?>
+									</span>
 								</div>
 							<?php endif; ?>
 						</fieldset>
@@ -854,7 +869,13 @@ final class B2B_Quote_Form {
 	}
 
 	private function allow_custom_upload(): bool {
-		return ! \ModuVanCore\Demo_Guards::is_public_demo() || getenv( 'MODUVAN_ALLOW_PUBLIC_UPLOAD' ) === '1';
+		if ( ! \ModuVanCore\Demo_Guards::is_public_demo() ) {
+			return true;
+		}
+		if ( defined( 'MODUVAN_ALLOW_PUBLIC_UPLOAD' ) && MODUVAN_ALLOW_PUBLIC_UPLOAD ) {
+			return true;
+		}
+		return '1' === getenv( 'MODUVAN_ALLOW_PUBLIC_UPLOAD' );
 	}
 
 	/**
