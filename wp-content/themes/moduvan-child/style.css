@@ -1211,6 +1211,27 @@ body.mv-shop-page .content-bg:not(.product):not(.product-details) {
 }
 
 @media (max-width: 720px) {
+  .woocommerce.single-product div.product .woocommerce-tabs {
+    border: 0 !important;
+    margin-bottom: 2.25rem;
+  }
+
+  .woocommerce.single-product div.product .woocommerce-tabs ul.tabs.wc-tabs {
+    background: var(--mv-surface);
+    border: 1px solid var(--mv-border) !important;
+    border-radius: 12px;
+    padding: 0.45rem 1rem !important;
+    gap: 0.25rem 1.25rem;
+    margin: 0 0 1rem !important;
+  }
+
+  .woocommerce.single-product div.product .woocommerce-tabs ul.tabs.wc-tabs li a {
+    padding: 0.65rem 0.25rem !important;
+    margin-bottom: 0;
+    font-size: 0.92rem;
+    opacity: 1 !important;
+  }
+
   .single-product div.product .woocommerce-Tabs-panel {
     padding: 1.25rem !important;
   }
