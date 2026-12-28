@@ -2170,12 +2170,16 @@ ul.products.is-mv-swapped {
 }
 
 .woocommerce-cart .cart_totals table.shop_table,
-.woocommerce-checkout .woocommerce-checkout-review-order-table {
+.woocommerce-checkout .woocommerce-checkout-review-order-table,
+.woocommerce .woocommerce-checkout table.shop_table.woocommerce-checkout-review-order-table {
   display: block;
   width: 100%;
   border-collapse: collapse;
-  background: transparent;
-  border: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
   margin: 0 0 1rem;
 }
 
