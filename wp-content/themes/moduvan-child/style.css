@@ -1353,6 +1353,18 @@ body.mv-shop-page .content-bg:not(.product):not(.product-details) {
   outline: 2px solid rgba(166, 74, 32, 0.2);
 }
 
+textarea,
+.woocommerce form .form-row textarea,
+.single-product #reviews #commentform textarea {
+  resize: vertical;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 5.5rem;
+  max-height: 22rem;
+  box-sizing: border-box;
+}
+
 .woocommerce a.button,
 .woocommerce button.button,
 .woocommerce input.button,

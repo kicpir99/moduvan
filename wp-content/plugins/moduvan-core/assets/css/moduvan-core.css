@@ -2262,6 +2262,15 @@ a.mv-btn--ghost-light:hover,
   line-height: 1.4;
 }
 
+.mv-field textarea {
+  resize: vertical;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 5.5rem;
+  max-height: 22rem;
+}
+
 .mv-field input:not([type="checkbox"]):not([type="radio"]):focus,
 .mv-field select:focus,
 .mv-field textarea:focus {
